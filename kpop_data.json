@@ -1,0 +1,226 @@
+{
+  "site": {
+    "name": "K-POP PLANET",
+    "tagline": "Find your rhythm. Save your favorites.",
+    "description": "A fan-made K-pop collection hub. Sample entries are provided as editable starter data."
+  },
+  "artists": [
+    {
+      "id": 1,
+      "name": "BTS",
+      "category": "Boy Group",
+      "debut": "2013-06-13",
+      "company": "BIGHIT MUSIC",
+      "members": [
+        "RM",
+        "Jin",
+        "SUGA",
+        "j-hope",
+        "Jimin",
+        "V",
+        "Jung Kook"
+      ],
+      "genres": [
+        "K-pop",
+        "Hip-hop",
+        "Pop"
+      ],
+      "color": "#a78bfa",
+      "bio": "A seven-member group known for music that spans hip-hop, pop, and many other styles.",
+      "featured_release": "MAP OF THE SOUL: 7"
+    },
+    {
+      "id": 2,
+      "name": "BLACKPINK",
+      "category": "Girl Group",
+      "debut": "2016-08-08",
+      "company": "YG Entertainment",
+      "members": [
+        "JISOO",
+        "JENNIE",
+        "ROSÉ",
+        "LISA"
+      ],
+      "genres": [
+        "K-pop",
+        "Pop",
+        "EDM"
+      ],
+      "color": "#fb7185",
+      "bio": "A four-member group with a bold pop sound and distinctive performance style.",
+      "featured_release": "THE ALBUM"
+    },
+    {
+      "id": 3,
+      "name": "SEVENTEEN",
+      "category": "Boy Group",
+      "debut": "2015-05-26",
+      "company": "PLEDIS Entertainment",
+      "members": [
+        "S.Coups",
+        "Jeonghan",
+        "Joshua",
+        "Jun",
+        "Hoshi",
+        "Wonwoo",
+        "Woozi",
+        "DK",
+        "Mingyu",
+        "The8",
+        "Seungkwan",
+        "Vernon",
+        "Dino"
+      ],
+      "genres": [
+        "K-pop",
+        "Pop",
+        "Dance"
+      ],
+      "color": "#60a5fa",
+      "bio": "A thirteen-member group recognized for its performance, vocal, and hip-hop units.",
+      "featured_release": "FML"
+    },
+    {
+      "id": 4,
+      "name": "CORTIS",
+      "category": "Boy Group",
+      "debut": "2025-08-18",
+      "company": "BIGHIT MUSIC",
+      "members": [
+        "MARTIN",
+        "JAMES",
+        "JUHOON",
+        "SEONGHYEON",
+        "KEONHO"
+      ],
+      "genres": [
+        "K-pop",
+        "Hip-hop",
+        "Pop"
+      ],
+      "color": "#34d399",
+      "bio": "A five-member boy group. This entry is a starter profile; update release and profile details as needed.",
+      "featured_release": "Update this field"
+    },
+    {
+      "id": 5,
+      "name": "TWICE",
+      "category": "Girl Group",
+      "debut": "2015-10-20",
+      "company": "JYP Entertainment",
+      "members": [
+        "NAYEON",
+        "JEONGYEON",
+        "MOMO",
+        "SANA",
+        "JIHYO",
+        "MINA",
+        "DAHYUN",
+        "CHAEYOUNG",
+        "TZUYU"
+      ],
+      "genres": [
+        "K-pop",
+        "Pop",
+        "Dance"
+      ],
+      "color": "#f9a8d4",
+      "bio": "A nine-member group known for bright melodies, energetic performances, and a wide discography.",
+      "featured_release": "Formula of Love: O+T=<3"
+    },
+    {
+      "id": 6,
+      "name": "Stray Kids",
+      "category": "Boy Group",
+      "debut": "2018-03-25",
+      "company": "JYP Entertainment",
+      "members": [
+        "Bang Chan",
+        "Lee Know",
+        "Changbin",
+        "Hyunjin",
+        "HAN",
+        "Felix",
+        "Seungmin",
+        "I.N"
+      ],
+      "genres": [
+        "K-pop",
+        "Hip-hop",
+        "EDM"
+      ],
+      "color": "#fbbf24",
+      "bio": "An eight-member group known for self-produced music and high-energy performances.",
+      "featured_release": "★★★★★ (5-STAR)"
+    }
+  ],
+  "albums": [
+    {
+      "id": 101,
+      "artist_id": 1,
+      "title": "MAP OF THE SOUL: 7",
+      "year": 2020,
+      "type": "Studio Album"
+    },
+    {
+      "id": 102,
+      "artist_id": 2,
+      "title": "THE ALBUM",
+      "year": 2020,
+      "type": "Studio Album"
+    },
+    {
+      "id": 103,
+      "artist_id": 3,
+      "title": "FML",
+      "year": 2023,
+      "type": "Mini Album"
+    },
+    {
+      "id": 104,
+      "artist_id": 5,
+      "title": "Formula of Love: O+T=<3",
+      "year": 2021,
+      "type": "Studio Album"
+    },
+    {
+      "id": 105,
+      "artist_id": 6,
+      "title": "★★★★★ (5-STAR)",
+      "year": 2023,
+      "type": "Studio Album"
+    }
+  ],
+  "playlists": [
+    {
+      "id": 201,
+      "name": "Main Character Energy",
+      "mood": "Confident",
+      "description": "A starter playlist theme for bold, high-energy tracks.",
+      "tracks": [
+        "Add your favorite title",
+        "Add your favorite title"
+      ]
+    },
+    {
+      "id": 202,
+      "name": "Soft & Dreamy",
+      "mood": "Chill",
+      "description": "A softer playlist theme for quiet evenings.",
+      "tracks": [
+        "Add your favorite title",
+        "Add your favorite title"
+      ]
+    },
+    {
+      "id": 203,
+      "name": "Dance Practice Mode",
+      "mood": "Energetic",
+      "description": "A playlist theme for dance practice and motivation.",
+      "tracks": [
+        "Add your favorite title",
+        "Add your favorite title"
+      ]
+    }
+  ]
+}

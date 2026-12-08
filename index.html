@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1d">
+<title>K-POP PLANET｜你的韓流收藏星球</title>
+<style>
+:root{--bg:#100d1d;--panel:#1b1730;--panel2:#241e3d;--text:#f7f3ff;--muted:#b9b1ce;--pink:#ff79b0;--purple:#a78bfa;--line:#393052}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#3b225c 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans TC",system-ui,sans-serif}
+header{padding:26px clamp(18px,5vw,72px) 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:2px;font-size:1.2rem}.logo span{color:var(--pink)}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.nav-btn,.ghost{background:transparent;color:var(--muted);padding:10px 14px;border-radius:12px}.nav-btn.active,.nav-btn:hover{background:var(--panel2);color:white}
+.hero{margin:12px clamp(18px,5vw,72px) 28px;padding:clamp(28px,6vw,64px);border:1px solid #59426f;border-radius:28px;background:linear-gradient(120deg,rgba(167,139,250,.22),rgba(255,121,176,.12)),linear-gradient(135deg,#251b40,#171329);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:7%;top:8%;font-size:clamp(90px,17vw,190px);color:#ffffff12}
+.eyebrow{color:#f6a6cf;text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.05;margin:14px 0;max-width:720px}
+.hero p{color:var(--muted);max-width:560px;line-height:1.8}.hero .cta{background:var(--pink);color:#251329;font-weight:800;padding:12px 18px;border-radius:13px;margin-top:10px}
+main{padding:0 clamp(18px,5vw,72px) 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:30px 0 18px}
+h2{margin:0;font-size:1.55rem}.sub{color:var(--muted);font-size:.9rem;margin-top:6px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.controls input,.controls select{background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:12px 14px;outline:none}.controls input{flex:1;min-width:190px}.controls select{min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+.artist-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px;transition:.2s;position:relative;overflow:hidden}
+.artist-card:hover{transform:translateY(-4px);border-color:#8b6db2}.orb{height:115px;border-radius:15px;display:grid;place-items:center;font-size:2.5rem;font-weight:900;letter-spacing:2px;color:#180f2a;margin-bottom:15px;text-shadow:0 2px 12px #fff8}
+.artist-card h3{margin:0 0 5px;font-size:1.25rem}.meta{color:var(--muted);font-size:.83rem}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tag{background:#ffffff12;border:1px solid #ffffff12;border-radius:99px;padding:5px 9px;color:#ddd3f4;font-size:.72rem}
+.card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.details{background:#ffffff12;color:white;padding:9px 12px;border-radius:10px}.heart{background:transparent;color:#bdb3d3;font-size:1.35rem}.heart.saved{color:#ff79b0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.album-list,.playlist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.album,.playlist{padding:15px;background:var(--panel2);border-radius:14px}.album strong,.playlist strong{display:block;margin-bottom:6px}.album small,.playlist small{color:var(--muted)}
+.view{display:none}.view.active{display:block}.empty{color:var(--muted);padding:24px;text-align:center}
+footer{text-align:center;color:#8e85a7;padding:28px;border-top:1px solid var(--line);font-size:.82rem}
+dialog{background:#211a35;color:white;border:1px solid #6b568a;border-radius:22px;max-width:520px;width:calc(100% - 30px);padding:24px}dialog::backdrop{background:#080611c9}.close{float:right;background:#ffffff16;color:white;border-radius:10px;padding:7px 11px}.modal-members{color:var(--muted);line-height:1.8}
+@media(max-width:600px){header{align-items:flex-start}.hero{margin-top:4px}.nav-btn{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ K-POP <span>PLANET</span></div>
+  <nav aria-label="主選單">
+    <button class="nav-btn active" data-view="artists">藝人探索</button>
+    <button class="nav-btn" data-view="albums">專輯收藏</button>
+    <button class="nav-btn" data-view="playlists">歌單靈感</button>
+    <button class="nav-btn" data-view="favorites">我的最愛 <span id="favCount">0</span></button>
+  </nav>
+</header>
+<section class="hero">
+  <div class="eyebrow">Welcome to your fandom universe</div>
+  <h1>Find your rhythm.<br><span style="color:var(--pink)">Save your favorites.</span></h1>
+  <p>探索喜歡的 K-POP 團體、整理專輯清單，打造專屬於你的追星星球。所有資料都可以從 JSON 檔自行擴充。</p>
+  <button class="cta" onclick="showView('artists')">開始探索　↗</button>
+</section>
+<main>
+  <section id="artists" class="view active">
+    <div class="section-head"><div><h2>✦ 藝人探索</h2><div class="sub">搜尋團體，找到下一個本命</div></div><div class="sub" id="artistTotal"></div></div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="搜尋團體、公司或成員名稱…" aria-label="搜尋藝人">
+      <select id="category"><option value="all">全部類型</option><option>Boy Group</option><option>Girl Group</option></select>
+      <select id="sort"><option value="az">名稱 A–Z</option><option value="debut">出道日期</option></select>
+    </div>
+    <div class="grid" id="artistGrid"></div>
+  </section>
+  <section id="albums" class="view">
+    <div class="section-head"><div><h2>♫ 專輯收藏</h2><div class="sub">收錄專輯資料，可在 JSON 中新增</div></div></div>
+    <div class="album-list" id="albumList"></div>
+  </section>
+  <section id="playlists" class="view">
+    <div class="section-head"><div><h2>☾ 歌單靈感</h2><div class="sub">依照心情建立你的播放清單主題</div></div></div>
+    <div class="playlist-grid" id="playlistGrid"></div>
+  </section>
+  <section id="favorites" class="view">
+    <div class="section-head"><div><h2>♡ 我的最愛</h2><div class="sub">收藏會保存在目前瀏覽器</div></div></div>
+    <div class="grid" id="favoriteGrid"></div>
+  </section>
+</main>
+<footer>K-POP PLANET · Fan-made demo website · 非官方粉絲資料整理網站</footer>
+<dialog id="artistDialog"><button class="close" onclick="document.getElementById('artistDialog').close()">關閉 ×</button><div id="dialogContent"></div></dialog>
+<script>
+let db={artists:[],albums:[],playlists:[]};
+let favorites=new Set(JSON.parse(localStorage.getItem('kpopPlanetFavorites')||'[]'));
+const $=s=>document.querySelector(s);
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function init(){
+ try{const r=await fetch('./kpop_data.json');if(!r.ok)throw Error('資料檔讀取失敗');db=await r.json();}
+ catch(e){$('#artistGrid').innerHTML='<div class="empty">無法讀取 kpop_data.json。請依照 README.md 的方式啟動本網站。</div>';return;}
+ renderAll();
+}
+function renderAll(){renderArtists();renderAlbums();renderPlaylists();renderFavorites();updateCount();}
+function artistCard(a){return `<article class="artist-card"><div class="orb" style="background:linear-gradient(135deg,${safe(a.color||'#a78bfa')},#fbcfe8)">${safe(a.name.slice(0,2))}</div><h3>${safe(a.name)}</h3><div class="meta">${safe(a.category)} · ${safe(a.company)}</div><div class="tags">${(a.genres||[]).slice(0,3).map(t=>`<span class="tag">${safe(t)}</span>`).join('')}</div><div class="card-actions"><button class="details" onclick="openArtist(${Number(a.id)})">查看資料 →</button><button class="heart ${favorites.has(a.id)?'saved':''}" aria-label="收藏 ${safe(a.name)}" onclick="toggleFavorite(${Number(a.id)})">${favorites.has(a.id)?'♥':'♡'}</button></div></article>`}
+function renderArtists(){
+ const q=$('#search').value.toLowerCase(),cat=$('#category').value,sort=$('#sort').value;
+ let arr=db.artists.filter(a=>(cat==='all'||a.category===cat)&&[a.name,a.company,...(a.members||[])].join(' ').toLowerCase().includes(q));
+ arr.sort((a,b)=>sort==='debut'?a.debut.localeCompare(b.debut):a.name.localeCompare(b.name));
+ $('#artistGrid').innerHTML=arr.length?arr.map(artistCard).join(''):'<div class="empty">找不到符合條件的團體。</div>';
+ $('#artistTotal').textContent=`共 ${arr.length} 組團體`;
+}
+function renderAlbums(){const names=Object.fromEntries(db.artists.map(a=>[a.id,a.name]));$('#albumList').innerHTML=db.albums.map(a=>`<article class="album"><strong>♫ ${safe(a.title)}</strong><small>${safe(names[a.artist_id]||'未分類')} · ${safe(a.type)} · ${safe(a.year)}</small></article>`).join('')||'<div class="empty">尚無專輯資料。</div>'}
+function renderPlaylists(){$('#playlistGrid').innerHTML=db.playlists.map(p=>`<article class="playlist"><strong>✧ ${safe(p.name)}</strong><small>${safe(p.mood)}</small><p>${safe(p.description)}</p><small>${(p.tracks||[]).map(safe).join('　·　')}</small></article>`).join('')||'<div class="empty">尚無歌單靈感。</div>'}
+function renderFavorites(){const arr=db.artists.filter(a=>favorites.has(a.id));$('#favoriteGrid').innerHTML=arr.length?arr.map(artistCard).join(''):'<div class="empty">還沒有收藏團體，按下卡片上的 ♡ 就能加入！</div>'}
+function toggleFavorite(id){favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem('kpopPlanetFavorites',JSON.stringify([...favorites]));renderAll()}
+function updateCount(){$('#favCount').textContent=favorites.size}
+function openArtist(id){const a=db.artists.find(x=>x.id===id);if(!a)return;$('#dialogContent').innerHTML=`<div class="eyebrow">ARTIST PROFILE</div><h2 style="margin:14px 0">${safe(a.name)}</h2><p style="color:var(--muted)">${safe(a.bio)}</p><p><b>類型：</b>${safe(a.category)}<br><b>公司：</b>${safe(a.company)}<br><b>出道：</b>${safe(a.debut)}<br><b>代表專輯：</b>${safe(a.featured_release)}</p><h3>成員</h3><div class="modal-members">${(a.members||[]).map(safe).join(' · ')}</div><div class="tags">${(a.genres||[]).map(t=>`<span class="tag">${safe(t)}</span>`).join('')}</div>`;$('#artistDialog').showModal()}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='favorites')renderFavorites()}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('#search').addEventListener('input',renderArtists);$('#category').addEventListener('change',renderArtists);$('#sort').addEventListener('change',renderArtists);
+init();
+</script>
+</body>
+</html>
